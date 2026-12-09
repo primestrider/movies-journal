@@ -70,15 +70,16 @@ for (const { file, identifier } of generatedImports) {
 
 // ==== TEMPLATES =====
 const templates = {
-  component: `import { useTranslation } from "react-i18next"
+  component: `import Typography from "@mui/material/Typography"
+import { useTranslation } from "react-i18next"
 
 export default function ${pascalCase}Component() {
   const { t } = useTranslation()
 
   return (
-    <div>
-      <h1 className="text-2xl font-bold">{t("features.${camelCase}.feature_title")}</h1>
-    </div>
+    <Typography variant="h4" component="h1">
+      {t("features.${camelCase}.feature_title")}
+    </Typography>
   )
 }
 `,
@@ -146,13 +147,15 @@ export const ${camelCase}Mutations = {
 }
 `,
 
-  view: `import ${pascalCase}Component from "../components/${pascalCase}Component"
+  view: `import Stack from "@mui/material/Stack"
+
+import ${pascalCase}Component from "../components/${pascalCase}Component"
 
 export default function ${pascalCase}View() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 px-6 text-gray-100">
+    <Stack sx={{ minHeight: "100vh", alignItems: "center", justifyContent: "center", px: 3 }}>
       <${pascalCase}Component />
-    </div>
+    </Stack>
   )
 }
 `,

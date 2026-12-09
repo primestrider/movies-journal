@@ -122,12 +122,13 @@ src/
 The production build is static files, so security headers are set by whatever serves them (Nginx, Vercel, Netlify, a CDN). Set at least these on every HTML response, and serve `index.html` for unknown paths (SPA fallback):
 
 ```http
-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.example.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.example.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 Strict-Transport-Security: max-age=63072000; includeSubDomains
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 ```
 
+- `style-src 'unsafe-inline'`: MUI (Emotion) injects its styles in `<style>` tags at runtime. To drop it, give Emotion a per-request nonce (`createCache({ key: "css", nonce })`) and send that nonce in the header.
 - `connect-src`: list the origin of `VITE_API_BASE_URL` and every third-party API the app calls.
 - The CSP applies to production builds only; the Vite dev server injects inline scripts for HMR, so do not send this header in development.
 - Roll out with `Content-Security-Policy-Report-Only` first, check the browser console for violations, then switch to the enforcing header.
@@ -145,7 +146,9 @@ Referrer-Policy: strict-origin-when-cross-origin
 - **@tanstack/react-query** – Data fetching & caching utilities.
 - **react-hook-form / @hookform/resolvers** – Form state & validation.
 - **zod** – Schema validation & parsing.
-- **tailwindcss / @tailwindcss/vite** – Utility-first CSS framework.
+- **@mui/material / @emotion/react / @emotion/styled** – Material UI components (theme in `src/plugins/mui`).
+- **@mui/icons-material** – Material icons.
+- **@fontsource-variable/inter / @fontsource-variable/fraunces** – Self-hosted fonts (UI text / headings).
 - **date-fns** – Date utilities.
 
 ### Dev Dependencies (tooling and testing)

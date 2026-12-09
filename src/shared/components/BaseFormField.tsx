@@ -1,3 +1,6 @@
+import Box from "@mui/material/Box"
+import Stack from "@mui/material/Stack"
+import Typography from "@mui/material/Typography"
 import { type ReactNode, useId } from "react"
 
 /**
@@ -94,40 +97,49 @@ export default function BaseFormField({
   }
 
   return (
-    <div className="flex flex-col gap-1">
+    <Stack sx={{ gap: 0.5 }}>
       {/* Label (reserved height to prevent layout shift) */}
-      <label
+      <Typography
+        component="label"
         htmlFor={controlId}
-        className={`ml-2 flex min-h-2 items-end text-sm font-medium transition ${
-          disabled ? "text-slate-500" : "text-slate-300"
-        }`}
+        variant="body2"
+        sx={{
+          ml: 1,
+          minHeight: 8,
+          display: "flex",
+          alignItems: "flex-end",
+          fontWeight: 500,
+          color: disabled ? "text.disabled" : "text.secondary",
+        }}
       >
-        <span className={label ? "" : "invisible"}>{label || "placeholder"}</span>
+        <Box component="span" sx={{ visibility: label ? "visible" : "hidden" }}>
+          {label || "placeholder"}
+        </Box>
 
         {required && !disabled && label && (
-          <span className="ml-0.5 text-red-400" aria-hidden="true">
+          <Box component="span" sx={{ ml: 0.25, color: "error.main" }} aria-hidden="true">
             *
-          </span>
+          </Box>
         )}
-      </label>
+      </Typography>
 
       {/* Input */}
-      <div className="flex min-h-12 items-center">{children(control)}</div>
+      <Box sx={{ display: "flex", minHeight: 48, alignItems: "center" }}>{children(control)}</Box>
 
       {/* Message row (reserved height) */}
-      <div className="ml-2 min-h-2 text-sm" aria-live="polite">
+      <Box sx={{ ml: 1, minHeight: 8, typography: "body2" }} aria-live="polite">
         {hasError ? (
-          <p id={errorId} className="text-red-400">
+          <Box component="p" id={errorId} sx={{ m: 0, color: "error.main" }}>
             {error}
-          </p>
+          </Box>
         ) : (
           hint && (
-            <p id={hintId} className="text-slate-400">
+            <Box component="p" id={hintId} sx={{ m: 0, color: "text.secondary" }}>
               {hint}
-            </p>
+            </Box>
           )
         )}
-      </div>
-    </div>
+      </Box>
+    </Stack>
   )
 }

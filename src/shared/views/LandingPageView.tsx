@@ -1,35 +1,69 @@
+import Box from "@mui/material/Box"
+import Stack from "@mui/material/Stack"
+import Typography from "@mui/material/Typography"
 import { useTranslation } from "react-i18next"
+
+const highlight = { color: "primary.main", fontWeight: 600 } as const
 
 export default function LandingPageView() {
   const { t } = useTranslation()
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-900 px-6 text-gray-100">
-      <div className="max-w-2xl animate-fade-in text-center">
-        <h1 className="mb-4 text-6xl font-extrabold tracking-tight">
-          <span className="text-sky-400">React</span> Boilerplate
-        </h1>
+    <Stack sx={{ minHeight: "100vh", alignItems: "center", justifyContent: "center", px: 3 }}>
+      <Box sx={{ maxWidth: 672, textAlign: "center", animation: "fade-in 0.8s ease-out" }}>
+        <Typography variant="h2" component="h1" sx={{ mb: 2 }}>
+          <Box component="span" sx={{ color: "primary.main" }}>
+            React
+          </Box>{" "}
+          Boilerplate
+        </Typography>
 
-        <p className="mb-6 text-lg leading-relaxed text-gray-300">
+        <Typography
+          variant="h6"
+          component="p"
+          sx={{ mb: 3, fontFamily: "inherit", fontWeight: 400, color: "text.secondary" }}
+        >
           {t("utils.landing.description_prefix")}{" "}
-          <span className="font-semibold text-sky-400">React 19</span>,{" "}
-          <span className="font-semibold text-sky-400">TypeScript</span>, {t("utils.landing.and")}{" "}
-          <span className="font-semibold text-sky-400">Tailwind CSS v4</span>.
-        </p>
+          <Box component="span" sx={highlight}>
+            React 19
+          </Box>
+          ,{" "}
+          <Box component="span" sx={highlight}>
+            TypeScript
+          </Box>
+          , {t("utils.landing.and")}{" "}
+          <Box component="span" sx={highlight}>
+            Material UI
+          </Box>
+          .
+        </Typography>
 
-        <div className="flex flex-col items-center justify-center gap-2">
-          <p className="text-base text-gray-400">{t("utils.landing.generate_hint")}</p>
-          <code className="w-fit rounded-md bg-gray-800 px-3 py-1 text-sky-400">
+        <Stack sx={{ alignItems: "center", gap: 1 }}>
+          <Typography sx={{ color: "text.secondary" }}>
+            {t("utils.landing.generate_hint")}
+          </Typography>
+          <Box
+            component="code"
+            sx={{
+              px: 1.5,
+              py: 0.5,
+              borderRadius: 1,
+              bgcolor: "background.paper",
+              color: "primary.main",
+            }}
+          >
             npm run create-feature my-feature
-          </code>
-        </div>
-      </div>
+          </Box>
+        </Stack>
+      </Box>
 
-      <footer className="mt-20 animate-fade-in-slow text-sm text-gray-500">
-        <p>
-          © {new Date().getFullYear()} {t("utils.landing.footer")}
-        </p>
-      </footer>
-    </div>
+      <Typography
+        component="footer"
+        variant="body2"
+        sx={{ mt: 10, color: "text.disabled", animation: "fade-in 1.5s ease-out" }}
+      >
+        © {new Date().getFullYear()} {t("utils.landing.footer")}
+      </Typography>
+    </Stack>
   )
 }
