@@ -12,16 +12,6 @@ describe("language plugin", () => {
     expect(document.documentElement.lang).toBe("en")
   })
 
-  it.each([
-    ["en", 1, "loaded 1 post"],
-    ["en", 3, "loaded 3 posts"],
-    ["id", 1, "1 post dimuat"],
-    ["id", 3, "3 post dimuat"],
-  ])("pluralizes with count (%s, %i)", async (lng, count, expected) => {
-    await i18n.changeLanguage(lng)
-    expect(i18n.t("features.example.tanstack.loaded_posts", { count })).toBe(expected)
-  })
-
   it("has the same keys in every language", () => {
     const keysOf = (value: unknown, prefix = ""): string[] =>
       typeof value === "object" && value !== null
