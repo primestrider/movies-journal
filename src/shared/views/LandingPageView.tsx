@@ -1,5 +1,4 @@
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
 
 export default function LandingPageView() {
   const { t } = useTranslation()
@@ -18,27 +17,11 @@ export default function LandingPageView() {
           <span className="font-semibold text-sky-400">Tailwind CSS v4</span>.
         </p>
 
-        <div className="mb-10 flex flex-col items-center justify-center gap-2">
+        <div className="flex flex-col items-center justify-center gap-2">
           <p className="text-base text-gray-400">{t("utils.landing.generate_hint")}</p>
           <code className="w-fit rounded-md bg-gray-800 px-3 py-1 text-sky-400">
             npm run create-feature my-feature
           </code>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link
-            // shared/ must not import from features/, so the demo link uses a plain path
-            to="/example"
-            className="inline-block cursor-pointer rounded-xl bg-sky-600 px-8 py-3 font-medium text-white shadow-md transition-all duration-300 hover:bg-sky-700 hover:shadow-lg"
-          >
-            {t("utils.landing.cta")}
-          </Link>
-          <Link
-            to="/learn"
-            className="inline-block cursor-pointer rounded-xl border border-sky-600 px-8 py-3 font-medium text-sky-300 transition-colors duration-300 hover:bg-sky-600/10"
-          >
-            {t("utils.landing.learn_cta")}
-          </Link>
         </div>
       </div>
 

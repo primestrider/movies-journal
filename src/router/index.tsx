@@ -1,11 +1,9 @@
 import { createBrowserRouter } from "react-router"
 
-import exampleRoutes from "@/features/example/routes"
-import learnRoutes from "@/features/learn/routes"
 import utilRoutes from "@/shared/routes"
 import RootErrorBoundary from "@/shared/views/RootErrorBoundary"
 
-const listRoutes = [...exampleRoutes, ...learnRoutes, ...utilRoutes]
+const listRoutes = [...utilRoutes]
 
 const router = createBrowserRouter(
   [
