@@ -1,3 +1,6 @@
+import Button from "@mui/material/Button"
+import Stack from "@mui/material/Stack"
+import Typography from "@mui/material/Typography"
 import { useTranslation } from "react-i18next"
 import { Link, isRouteErrorResponse, useRouteError } from "react-router"
 
@@ -29,29 +32,30 @@ export default function RootErrorBoundary() {
   if (import.meta.env.DEV) console.error(error)
 
   return (
-    <div
+    <Stack
       role="alert"
-      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-900 px-6 text-center text-gray-100"
+      sx={{
+        minHeight: "100vh",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 2,
+        px: 3,
+        textAlign: "center",
+      }}
     >
-      <h1 className="text-3xl font-bold">{title}</h1>
-      <p className="max-w-xl text-gray-400">{message}</p>
+      <Typography variant="h4" component="h1">
+        {title}
+      </Typography>
+      <Typography sx={{ maxWidth: 576, color: "text.secondary" }}>{message}</Typography>
 
-      <div className="flex gap-4">
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="rounded-md bg-sky-600 px-4 py-2 text-sm font-medium hover:bg-sky-700"
-        >
+      <Stack direction="row" sx={{ gap: 2 }}>
+        <Button variant="contained" onClick={() => window.location.reload()}>
           {t("utils.common.reload")}
-        </button>
-        <Link
-          to={UtilsPagePath.LANDING_PAGE}
-          reloadDocument
-          className="rounded-md border border-gray-700 px-4 py-2 text-sm hover:bg-gray-800"
-        >
+        </Button>
+        <Button variant="outlined" component={Link} to={UtilsPagePath.LANDING_PAGE} reloadDocument>
           {t("utils.common.back_home")}
-        </Link>
-      </div>
-    </div>
+        </Button>
+      </Stack>
+    </Stack>
   )
 }
