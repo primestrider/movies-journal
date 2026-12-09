@@ -21,6 +21,18 @@ const envSchema = z.object({
       z.url({ protocol: /^https?$/ }),
     ])
     .default(""),
+
+  /**
+   * TMDB API Read Access Token (v4 auth), sent as `Authorization: Bearer <token>`. Get one at
+   * https://www.themoviedb.org/settings/api. It ships in the bundle, so use a free personal key.
+   */
+  VITE_TMDB_ACCESS_TOKEN: z.string().trim().min(1, "Set your TMDB API Read Access Token"),
+
+  /** Base URL of the TMDB REST API (v3 endpoints). */
+  VITE_TMDB_API_BASE_URL: z.url({ protocol: /^https$/ }).default("https://api.themoviedb.org/3"),
+
+  /** Base URL of TMDB images; append a size and the file path, e.g. `/w342/abc.jpg`. */
+  VITE_TMDB_IMAGE_BASE_URL: z.url({ protocol: /^https$/ }).default("https://image.tmdb.org/t/p"),
 })
 
 /** Validated environment variables. */

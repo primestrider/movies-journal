@@ -1,5 +1,5 @@
 export default {
-  utils_title: "React Boilerplate English",
+  utils_title: "Movies Journal English",
 
   validation: {
     default: "The {{field}} field is invalid.",
@@ -10,11 +10,26 @@ export default {
     reload: "Reload",
   },
 
-  landing: {
-    description_prefix: "A clean and scalable starting point built with",
-    and: "and",
-    generate_hint: "💡 You can generate a new feature instantly with:",
-    footer: "crafted with React 19 + Tailwind 4",
+  nav: {
+    label: "Main",
+    home: "Home",
+    discover: "Discover",
+    journal: "Journal",
+    open_menu: "Open menu",
+    skip_to_content: "Skip to content",
+  },
+
+  pages: {
+    home_title: "What did you watch lately?",
+    home_description: "Trending films and your latest journal entries will show up here.",
+    discover_title: "Discover",
+    discover_description: "Browse popular, top-rated and upcoming films from TMDB.",
+    journal_title: "Your journal",
+    journal_description: "Films you have watched, with your rating and notes.",
+  },
+
+  footer: {
+    tmdb_notice: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
   },
 
   not_found: {

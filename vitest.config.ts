@@ -11,6 +11,8 @@ export default mergeConfig(
       setupFiles: ["./src/test/setup.ts"],
       css: false,
       restoreMocks: true,
+      // src/plugins/env validates at import time and requires a TMDB token; tests never call TMDB.
+      env: { VITE_TMDB_ACCESS_TOKEN: "test-token" },
       coverage: {
         provider: "v8",
         include: ["src/**/*.{ts,tsx}"],
